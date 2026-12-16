@@ -138,3 +138,20 @@ jobs:
           name: SwitchU-sysmodule-${{ matrix.mode }}
           if-no-files-found: error
           path: artifacts/SwitchU-sysmodule-${{ matrix.mode }}.zip
+
+  test-coordinator:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: services/coordinator/go.mod
+          cache-dependency-path: services/coordinator/go.mod
+      - name: Test coordinator
+        working-directory: services/coordinator
+        run: go test -race -count=1 ./...
+      - name: Vet coordinator
+        working-directory: services/coordinator
+        run: go vet ./...
