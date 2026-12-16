@@ -1,0 +1,33 @@
+name: Multiplayer coordinator tests
+
+on:
+  push:
+    paths:
+      - "services/coordinator/**"
+      - ".github/workflows/coordinator.yml"
+  pull_request:
+    paths:
+      - "services/coordinator/**"
+      - ".github/workflows/coordinator.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: services/coordinator/go.mod
+          cache-dependency-path: services/coordinator/go.mod
+      - name: Test coordinator
+        working-directory: services/coordinator
+        run: go test -race -count=1 ./...
+      - name: Vet coordinator
+        working-directory: services/coordinator
+        run: go vet ./...
