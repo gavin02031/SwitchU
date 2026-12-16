@@ -9,6 +9,7 @@ import (
 	"errors"
 	"io"
 	"net/http"
+	"os"
 	"regexp"
 	"sort"
 	"strings"
@@ -477,7 +478,7 @@ func (s *server) deleteSession(w http.ResponseWriter, r *http.Request, code stri
 
 func main() {
 	addr := ":8080"
-	if value := strings.TrimSpace(getenv("ADDR")); value != "" {
+	if value := strings.TrimSpace(os.Getenv("ADDR")); value != "" {
 		addr = value
 	}
 	handler := newServer()
